@@ -1,3 +1,17 @@
+# Agent Instructions
+
+All AI agents working in this repository must read and follow the project's coding standards before planning or modifying code:
+
+- For frontend work, read and follow `doc/frontend.md`.
+- For backend work, read and follow `doc/backend.md`.
+- For full-stack work, read and follow both documents.
+
+These standards are mandatory and apply regardless of the agent, model, or tool being used. Treat them as the project's source of truth unless a more specific instruction for the current task explicitly overrides them.
+
+Do not assume or invent requirements covered by these standards. If either required document is missing, inaccessible, ambiguous, or conflicts with another instruction, stop and report the issue before making changes.
+
+After reading the applicable standards, follow them throughout implementation, review, testing, and documentation.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
