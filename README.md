@@ -1,36 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HeyStudent
+
+HeyStudent is a clean, responsive student directory for adding and viewing student profiles and guardian details.
+
+The current interface includes a sample directory, an add-student dialog, and quick removal of records. Clerk provides sign-in and account UI, while the student list is currently maintained in client state for demonstration purposes.
+
+## Features
+
+- Create student profiles with a name and optional guardian name
+- Automatically generate initials for directory avatars
+- View all active student records in a single list
+- Remove records from the directory
+- Sign in or sign up through Clerk
+- Responsive layout built with shadcn/ui and Tailwind CSS
+
+## Tech Stack
+
+- Next.js 16 with the App Router
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- shadcn/ui
+- Clerk for authentication
+- Drizzle ORM and Neon/Postgres dependencies
+- Lucide React icons
+
+## Prerequisites
+
+- Node.js 20 or newer
+- npm
+- A Clerk application
+- A Postgres or Neon database connection if using the database configuration
+
+## Environment Setup
+
+Create a `.env.local` file in the project root:
+
+```bash
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
+CLERK_SECRET_KEY=your_clerk_secret_key
+DATABASE_URL=your_postgres_connection_string
+```
+
+- `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` enable Clerk authentication.
+- `DATABASE_URL` is used by the existing Drizzle configuration and database setup.
+- Never commit real environment variables or secrets.
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Next.js development server |
+| `npm run build` | Create a production build |
+| `npm run start` | Run the production build |
+| `npm run lint` | Run ESLint |
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```text
+app/
+  layout.tsx       # Root layout, metadata, and Clerk provider
+  page.tsx         # Student directory interface
+  globals.css      # Global styles and Tailwind setup
+components/
+  ui/              # shadcn/ui components
+drizzle.config.ts  # Drizzle Kit configuration
+index.ts           # Drizzle database client
+public/            # Static assets
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Current Data Behavior
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The student directory currently uses React state in `app/page.tsx`. Added and removed records remain in memory and reset when the page reloads. Persistent storage through Drizzle is configured at the tooling level but is not yet connected to the directory UI.
 
-## Deploy on Vercel
+## Production Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Create a production build and verify it locally:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run build
+npm run start
+```
+
+Configure the same Clerk and database environment variables in your hosting provider. When deploying to Vercel or another Node.js host, select the repository root and use `npm run build` as the build command.
